@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guiltbound — Blasphemous 1 &amp; 2 Companion</title>
+  <meta name="description" content="100% static offline-ready Blasphemous 1 &amp; 2 companion featuring The Penance Archive, Confessor Boss Advisor, Build Evaluator with Altarpiece Resonances, and Interactive Map of Cvstodia.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <div class="gb-backdrop">
+    <header class="site-header">
+      <div class="nav-inner">
+        <div class="brand-cluster">
+          <button type="button" class="brand-btn" data-mode="archive" aria-label="Guiltbound Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg class="brand-icon" viewBox="0 0 64 64">
+                <path d="M32 7 L22 39 L19.5 50 L32 55 L44.5 50 L42 39 Z" fill="#1a1414" stroke="#c59b46" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M20 34 Q32 38.5 44 34" fill="none" stroke="#c93434" stroke-width="3" stroke-linecap="round"/>
+                <path d="M22.5 32.5 L18.5 29.5 M32 36 L32 31.5 M41.5 32.5 L45.5 29.5" stroke="#c93434" stroke-width="2" stroke-linecap="round"/>
+                <line x1="25.5" y1="41" x2="29.5" y2="41.6" stroke="#ebe4d8" stroke-width="2.1" stroke-linecap="round"/>
+                <line x1="38.5" y1="41" x2="34.5" y2="41.6" stroke="#ebe4d8" stroke-width="2.1" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-copy">
+              <span class="brand-title">Guiltbound</span>
+              <span class="brand-sub">Blasphemous 1 &amp; 2 Companion</span>
+            </span>
+          </button>
+
+          <!-- Global [ I | II ] Switcher (Desktop beside brand) -->
+          <div class="game-switcher game-switcher-desktop" role="group" aria-label="Select Blasphemous game">
+            <button type="button" class="game-pill is-active" data-game="b1" aria-pressed="true" title="Blasphemous I (+ Stir of Dawn &amp; Wounds of Eventide)">I</button>
+            <button type="button" class="game-pill" data-game="b2" aria-pressed="false" title="Blasphemous II (+ Mea Culpa DLC)">II</button>
+          </div>
+        </div>
+
+        <div class="nav-desktop-wrap">
+          <nav class="nav-segmented" aria-label="Primary application modes" role="tablist">
+            <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-mode="archive">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Archive</span>
+            </button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-mode="bosses">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span>Bosses</span>
+            </button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-mode="evaluator">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              <span>Evaluator</span>
+            </button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-mode="map">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              <span>Map</span>
+            </button>
+          </nav>
+
+          <div class="worlds-wrap">
+            <button type="button" id="worlds-trigger" class="worlds-trigger" aria-expanded="false" aria-controls="worlds-menu" aria-label="Cvstodia — Switch companion world">
+              <span>Cvstodia</span>
+              <svg class="worlds-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="worlds-menu" class="worlds-menu" hidden role="menu" aria-label="Companion worlds">
+              <div class="worlds-menu-header">Companion Worlds</div>
+              <div id="worlds-menu-list" class="worlds-menu-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile (< 768px): 1-tap [I | II] beside Active Mode Pill & Hamburger -->
+        <div class="mobile-controls">
+          <div class="game-switcher game-switcher-mobile" role="group" aria-label="Select Blasphemous game">
+            <button type="button" class="game-pill is-active" data-game="b1" aria-pressed="true">I</button>
+            <button type="button" class="game-pill" data-game="b2" aria-pressed="false">II</button>
+          </div>
+          <span id="mobile-active-pill" class="mobile-active-pill">Archive</span>
+          <button type="button" id="hamburger-btn" class="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden aria-label="Mobile navigation menu">
+        <div class="mobile-nav-list">
+          <button type="button" class="mobile-nav-btn is-active" data-mode="archive">
+            <span>The Penance Archive</span>
+            <span class="mobile-nav-tag">Archive</span>
+          </button>
+          <button type="button" class="mobile-nav-btn" data-mode="bosses">
+            <span>The Confessor — Boss Advisor</span>
+            <span class="mobile-nav-tag">Bosses</span>
+          </button>
+          <button type="button" class="mobile-nav-btn" data-mode="evaluator">
+            <span>Build Evaluator &amp; Matchups</span>
+            <span class="mobile-nav-tag">Evaluator</span>
+          </button>
+          <button type="button" class="mobile-nav-btn" data-mode="map">
+            <span>Cartography of Cvstodia</span>
+            <span class="mobile-nav-tag">Map</span>
+          </button>
+        </div>
+        <div class="mobile-worlds-section">
+          <div class="mobile-worlds-label">Companion Worlds</div>
+          <div id="mobile-worlds-list" class="worlds-menu-list"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="view-archive" class="view-panel"></section>
+      <section id="view-bosses" class="view-panel" hidden></section>
+      <section id="view-evaluator" class="view-panel" hidden></section>
+      <section id="view-map" class="view-panel" hidden></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Guiltbound — 100% Static Blasphemous 1 &amp; 2 Companion</span>
+        <span id="footer-game-scope">Blasphemous I (+ Stir of Dawn &amp; Wounds of Eventide) · Bundled Offline</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="status-toast" class="status-toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="./data/b1-bundle.js"></script>
+  <script src="./data/b2-bundle.js"></script>
+  <script src="./data/app-data.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/engine-tactics.js"></script>
+  <script src="./js/engine-evaluator.js"></script>
+  <script src="./js/view-archive.js"></script>
+  <script src="./js/view-bosses.js"></script>
+  <script src="./js/view-evaluator.js"></script>
+  <script src="./js/view-map.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
