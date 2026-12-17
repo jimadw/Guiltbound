@@ -92,7 +92,6 @@
       var data = GBApp.getGameData(g);
       var app = GBApp.getAppData(g);
       var bosses = data.bosses || [];
-      var guides = app.bossGuides || {};
       var stages = app.stages || {};
 
       root.querySelector('#bosses-heading').textContent = g === 'b1'
@@ -116,12 +115,11 @@
       } else {
         listEl.innerHTML = filtered.map(function (b) {
           var active = b.id === bs.bossId ? ' is-active' : '';
-          var hasGuide = Boolean(guides[b.id]);
           return (
             '<button type="button" class="boss-option' + active + '" data-boss-id="' + esc(b.id) + '" role="option" aria-selected="' + (b.id === bs.bossId ? 'true' : 'false') + '">' +
             '<span style="min-width:0;flex:1;"><span class="boss-option-name">' + esc(b.name) + '</span>' +
-            '<span class="boss-option-area">' + esc(b.areaName) + (b.dlc ? ' · ' + esc(b.dlc) : '') + '</span></span>' +
-            '<span class="badge ' + (hasGuide ? 'badge-gold' : '') + '">' + (hasGuide ? 'Guide' : 'Tag AI') + '</span>' +
+            '<span class="boss-option-area">' + esc(b.areaName) + '</span></span>' +
+            (b.dlc ? '<span class="badge badge-gold">DLC</span>' : '') +
             '</button>'
           );
         }).join('');

@@ -232,6 +232,7 @@
   top: calc(100% + 10px);
   right: 0;
   width: 288px;
+  max-width: calc(100vw - 24px);
   max-height: min(18rem, 65vh);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -699,6 +700,7 @@ a.world-item:hover .world-ext-icon {
   .archive-detail-sticky {
     position: sticky;
     top: 58px;
+    order: 0;
     scroll-margin-top: 58px;
   }
 

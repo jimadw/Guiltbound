@@ -447,7 +447,7 @@
       } else {
         var browseMoreHtml = isDefaultBrowse
           ? '<div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid var(--border-hairline);">' +
-            '<span style="font-size:0.78rem;color:var(--text-muted);">Showing curated ' + (g === 'b1' ? 'Blasphemous I' : 'Blasphemous II') + ' highlights. Search, filter, or expand the full codex.</span>' +
+            '<span style="font-size:0.78rem;color:var(--text-muted);">Showing featured ' + (g === 'b1' ? 'Blasphemous I' : 'Blasphemous II') + ' highlights. Search, filter, or expand the full codex.</span>' +
             '<button type="button" class="btn btn-primary" data-action="browse-all">Browse All ' + all.length + ' Entries</button>' +
             '</div>'
           : '';

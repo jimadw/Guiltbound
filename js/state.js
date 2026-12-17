@@ -48,9 +48,66 @@
     );
   };
 
-  /* Accessible Custom Dark Select (zero native OS select popups) */
+  /* Accessible Custom Dark Select (single global listener registry; zero native OS select popups) */
+  var selectInstances = [];
+  var selectListenersBound = false;
+
+  function pruneDetachedSelects() {
+    selectInstances = selectInstances.filter(function (inst) {
+      return global.document.documentElement && (
+        typeof global.document.contains === 'function' ? global.document.contains(inst.wrap) : true
+      );
+    });
+  }
+
+  function closeOtherSelects(exceptWrap) {
+    pruneDetachedSelects();
+    for (var i = 0; i < selectInstances.length; i++) {
+      var inst = selectInstances[i];
+      if (!exceptWrap || inst.wrap !== exceptWrap) inst.close();
+    }
+  }
+
+  function bindGlobalSelectListeners() {
+    if (selectListenersBound || !global.document || typeof global.document.addEventListener !== 'function') return;
+    selectListenersBound = true;
+
+    global.document.addEventListener('click', function (e) {
+      pruneDetachedSelects();
+      for (var i = 0; i < selectInstances.length; i++) {
+        var inst = selectInstances[i];
+        if (!inst.menu.hidden && !inst.wrap.contains(e.target)) {
+          inst.close();
+        }
+      }
+    });
+
+    global.document.addEventListener('keydown', function (e) {
+      pruneDetachedSelects();
+      for (var i = 0; i < selectInstances.length; i++) {
+        var inst = selectInstances[i];
+        if (inst.menu.hidden) continue;
+        if (e.key === 'Escape') {
+          inst.close();
+          inst.btn.focus();
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          var opts = Array.prototype.slice.call(inst.menu.querySelectorAll('.gb-select-option'));
+          if (!opts.length) return;
+          var idx = opts.indexOf(global.document.activeElement);
+          var nextIdx = e.key === 'ArrowDown'
+            ? (idx + 1) % opts.length
+            : (idx <= 0 ? opts.length - 1 : idx - 1);
+          opts[nextIdx].focus();
+        }
+      }
+    });
+  }
+
   GBApp.CustomSelect = {
     mount: function (host, cfg) {
+      if (!host) return;
+      bindGlobalSelectListeners();
       host.innerHTML =
         '<div class="gb-select-wrap">' +
         '<button type="button" class="gb-select-btn" id="' + esc(cfg.id) + '" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-label="' + esc(cfg.ariaLabel) + '">' +
@@ -69,16 +126,17 @@
         btn.setAttribute('aria-expanded', 'false');
       }
 
+      selectInstances.push({ wrap: wrap, btn: btn, menu: menu, close: close });
+
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         var next = menu.hidden;
-        var others = global.document.querySelectorAll('.gb-select-menu');
-        for (var i = 0; i < others.length; i++) {
-          if (others[i] !== menu) {
-            others[i].hidden = true;
-            var ob = others[i].previousElementSibling;
-            if (ob) ob.setAttribute('aria-expanded', 'false');
-          }
+        closeOtherSelects(wrap);
+        var worldsMenu = global.document.getElementById('worlds-menu');
+        var worldsTrigger = global.document.getElementById('worlds-trigger');
+        if (worldsMenu && !worldsMenu.hidden) {
+          worldsMenu.hidden = true;
+          if (worldsTrigger) worldsTrigger.setAttribute('aria-expanded', 'false');
         }
         menu.hidden = !next;
         btn.setAttribute('aria-expanded', next ? 'true' : 'false');
@@ -89,17 +147,6 @@
         if (!opt) return;
         close();
         cfg.onChange(opt.getAttribute('data-value'));
-      });
-
-      global.document.addEventListener('click', function (e) {
-        if (!menu.hidden && !wrap.contains(e.target)) close();
-      });
-
-      global.document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !menu.hidden) {
-          close();
-          btn.focus();
-        }
       });
     },
 
